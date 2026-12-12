@@ -18,9 +18,11 @@
 <h2>How do I quit Statleaf?</h2>
 <p>Click Statleaf in the menu bar, then click Quit Statleaf at the bottom of the panel.</p>
 <h2>Can Statleaf start when I log in?</h2>
-<p>Statleaf doesn't add itself to your login items. To start it automatically, add it in System Settings › General › Login Items &amp; Extensions.</p>
-<h2>Why doesn't Statleaf show temperatures, fan speeds, GPU usage or a process list?</h2>
-<p>Statleaf runs in the App Sandbox and uses only Apple's public interfaces. These readings aren't available to sandboxed apps, so Statleaf doesn't show them.</p>
+<p>Yes. Turn on Open at Login in Statleaf's Settings (it's off by default). If macOS asks, allow Statleaf in System Settings › General › Login Items &amp; Extensions.</p>
+<h2>How do I see temperatures, fan speed and GPU usage?</h2>
+<p>Install the free <a href="../sensors/">Statleaf Sensors</a> companion (Statleaf 1.3 or later). Statleaf runs in the App Sandbox, which doesn't allow reading these sensors, so a small separate app reads them for it. Without it, Statleaf works as usual and these items stay hidden.</p>
+<h2>Is there a process list?</h2>
+<p>Not yet. Sandboxed apps can't list other apps' processes.</p>
 <h2>Why do the numbers differ a little from Activity Monitor?</h2>
 <p>Small differences are normal. Tools take readings at different moments and define some values differently — memory in particular.</p>
 <h2>Refunds</h2>
