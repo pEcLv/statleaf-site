@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statleaf User Guide</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh/guide/">
+</head>
+<body>
+<header><a href="../">Statleaf</a><a href="../zh/guide/" lang="zh-Hans">简体中文</a></header>
+<main>
+<h1>Statleaf User Guide</h1>
+<p>For Statleaf 2.1. Click Statleaf in the menu bar to open the panel. Click an item to expand it: you see its chart (1 hour, 24 hours, 7 days or 30 days), the average and peak, and the details below. Settings are at the bottom of the panel.</p>
+<ul>
+<li><a href="#cpu">CPU</a> · <a href="#memory">Memory</a> · <a href="#disk">Disk</a> · <a href="#network">Network</a> · <a href="#battery">Battery</a> · <a href="#thermalPressure">Thermal pressure</a></li>
+<li><a href="#temperature">Temperature</a> · <a href="#fans">Fans</a> · <a href="#gpu">GPU</a> · <a href="#power">Power</a> (with the Sensors Add-on)</li>
+<li><a href="#sensors-addon">Sensors Add-on</a> · <a href="#alerts">Alerts</a> · <a href="#shortcuts">Shortcuts</a> · <a href="#widgets">Widgets</a> · <a href="#data">Your data</a> · <a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+
+<h2 id="cpu">CPU</h2>
+<p>How busy the processor is, as an average over all cores. Activity Monitor's process list counts each core separately, so the numbers there can add up to several times as much: on a Mac with 10 cores, one app can show up to 1000% there.</p>
+<p>Expanded, you also see each core, the load average and how long the Mac has been running. With the Sensors Add-on, the five apps of your user account that use the most CPU are listed at the bottom. They are counted the way Activity Monitor counts them (one core = 100%), so an app can show more than the total above.</p>
+
+<h2 id="memory">Memory</h2>
+<p>App memory plus wired and compressed memory, the same as "Memory Used" in Activity Monitor. Cached files are left out because macOS can free them at any time; the pressure color shows whether memory is really short. A high number with green pressure is fine.</p>
+
+<h2 id="disk">Disk</h2>
+<p>Free space includes space macOS can free when needed, such as local snapshots and purgeable iCloud files, the same as Finder shows. That is why it is more than <code>df</code> shows in Terminal. Read and write speeds add up all apps. You can choose which volume's space is shown in Settings. With the Sensors Add-on, the expanded item also shows how much of the internal SSD's rated life is used and how much has been written to it.</p>
+
+<h2 id="network">Network</h2>
+<p>Download and upload speed of one network interface: the Mac's main one, or the one chosen in Settings. Daily totals are added up from hourly averages while the Mac is awake, so they can differ from your router's or carrier's count. If you use a local proxy or VPN app, its traffic is counted on the main interface too.</p>
+
+<h2 id="battery">Battery</h2>
+<p>Charge, condition and cycle count come from macOS. Time remaining is macOS's own estimate when it has one; otherwise Statleaf works it out from how fast the charge has been changing, and shows "Calculating" until it has enough readings. Statleaf records the battery's maximum capacity once a day, so the expanded item can show how it changes over up to 400 days. Connected mice, keyboards and trackpads that report their charge are listed too.</p>
+
+<h2 id="thermalPressure">Thermal pressure</h2>
+<p>How much macOS is slowing the Mac down to keep it cool, from Nominal to Critical. It describes the whole Mac rather than one sensor, and stays Nominal most of the time. The colored band in the expanded item shows the highest level in each part of the chosen time range, so you can see whether the Mac slowed down earlier.</p>
+
+<h2 id="temperature">Temperature</h2>
+<p>Read by the <a href="#sensors-addon">Sensors Add-on</a> from the Mac's own sensors. The large number is the average of the CPU sensors; the hottest sensor and all the others are listed below. Sensors whose location Statleaf can't tell are shown under their own names. Macs with Apple silicon often run hot under heavy load; that is normal and does them no harm.</p>
+
+<h2 id="fans">Fans</h2>
+<p>Fan speed in revolutions per minute, read by the Sensors Add-on. Statleaf only reads fan speeds and never changes them. Many Macs keep their fans off until they get warm. Macs without fans, such as MacBook Air, don't show this item.</p>
+
+<h2 id="gpu">GPU</h2>
+<p>How busy the graphics processor is, read by the Sensors Add-on from the same statistics as Activity Monitor's GPU History. Memory used is the GPU's share of the Mac's unified memory.</p>
+
+<h2 id="power">Power</h2>
+<p>Power drawn by the whole Mac, including the display, read by the Sensors Add-on. CPU and GPU power are not shown separately because macOS only provides them through private interfaces. The apps of your user account that use the most energy are listed at the bottom.</p>
+
+<h2 id="sensors-addon">Sensors Add-on</h2>
+<p>Statleaf comes from the Mac App Store and runs in the App Sandbox, which doesn't allow reading temperature, fan and power sensors or other apps' activity. The free, optional <a href="../sensors/">Statleaf Sensors</a> companion reads them and passes them only to Statleaf. Download, installation and removal are explained on <a href="../sensors/">its page</a>. Without it, Statleaf works as usual and these items don't appear.</p>
+
+<h2 id="alerts">Alerts</h2>
+<p>All alerts are off by default. Turn them on in Settings › Notifications; macOS asks for permission the first time. Each alert fires once and waits until things are back to normal before it can fire again.</p>
+<ul>
+<li><strong>Low disk space:</strong> free space on the startup disk drops below the amount you choose (10 GB by default). Optionally, other internal volumes too.</li>
+<li><strong>Serious thermal pressure:</strong> thermal pressure reaches Serious or Critical.</li>
+<li><strong>Critical memory pressure:</strong> memory pressure turns red.</li>
+<li><strong>CPU stays high:</strong> CPU stays above the level you choose (90% by default) for 10 minutes.</li>
+<li><strong>High temperature</strong> (Sensors Add-on): the CPU temperature stays above the level you choose (95 °C by default) for 2 minutes.</li>
+<li><strong>Low battery:</strong> on battery power, the charge drops below the level you choose (20% by default). Also for connected mice, keyboards and trackpads.</li>
+<li><strong>Battery charged:</strong> on power, the battery is full.</li>
+</ul>
+<p>If macOS has notifications turned off for Statleaf, Settings shows a button that opens the right page in System Settings.</p>
+
+<h2 id="shortcuts">Shortcuts</h2>
+<p>Statleaf adds two actions to the Shortcuts app: <strong>Get System Metric</strong> returns the current value of an item (for example CPU or temperature), and <strong>Get History</strong> returns the last hour, 24 hours, 7 days or 30 days of an item as CSV. You can also right-click a chart to copy it as CSV or save it to a file.</p>
+
+<h2 id="widgets">Widgets</h2>
+<p>Three desktop widgets: <strong>Overview</strong> (the items you choose), <strong>24 Hours</strong> (one item's chart) and <strong>Disk</strong>. Click a widget to open the panel. Widgets show what Statleaf last wrote while it was running; when Statleaf is closed they show how old the data is.</p>
+
+<h2 id="data">Your data</h2>
+<p>Statleaf has no network access and never uploads anything. Everything it saves stays on your Mac: your settings, the last 24 hours (one point per minute) and 30 days (one point per hour) of history, a daily record of the battery's maximum capacity for up to 400 days, the data for widgets and, if Statleaf ever crashes, a summary of the last 10 crashes. Crash summaries leave your Mac only if you tick "Include recent crash records" in Settings › About and send the feedback yourself.</p>
+<p>To remove everything after deleting Statleaf, move these two folders to the Trash in Finder (choose Go › Go to Folder): <code>~/Library/Containers/com.pecl.Statleaf</code> and <code>~/Library/Group Containers/7VQ85SK8PB.com.pecl.Statleaf</code>. See also the <a href="../privacy/">privacy policy</a>.</p>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>Statleaf disappeared from the menu bar.</strong> Open Statleaf again from Launchpad or the Applications folder. If it is switched off in System Settings › Menu Bar, Settings opens and shows how to turn it back on. If you set a shortcut for the panel, it still works. On a crowded menu bar, macOS may hide items that don't fit; quit a few other menu bar apps or show fewer Statleaf items.</li>
+<li><strong>Temperature, fans, GPU or power don't appear.</strong> Install the <a href="../sensors/">Sensors Add-on</a>. If it is installed, the Sensors Add-on section in Settings shows its state: it may need an update, or Statleaf may.</li>
+<li><strong>The numbers differ from Activity Monitor.</strong> Small differences are normal, because tools take readings at different moments. For larger ones, see how each item is measured above (CPU and memory especially).</li>
+<li><strong>Sending feedback.</strong> In Settings › About, "Send Feedback…" opens an email with your Statleaf and macOS versions and Mac model filled in, and "Copy Diagnostics" copies the same text. Nothing is sent until you send the email yourself.</li>
+</ul>
+<p>More questions: see <a href="../support/">Support</a>.</p>
+</main>
+</body>
+</html>
