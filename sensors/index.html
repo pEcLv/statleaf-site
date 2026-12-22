@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statleaf Sensors</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh/sensors/">
+</head>
+<body>
+<header><a href="../">Statleaf</a><a href="../zh/sensors/" lang="zh-Hans">简体中文</a></header>
+<main>
+<h1>Statleaf Sensors</h1>
+<p>A free, optional companion for Statleaf. It gives Statleaf what apps from the Mac App Store can't read on their own: your Mac's temperatures and every sensor, fan speed, GPU usage and memory, the whole Mac's power use, the apps of your user account that use the most CPU, memory, disk, network or energy, and the internal SSD's health. Statleaf works fine without it.</p>
+<p><a class="download" href="https://github.com/pEcLv/statleaf-site/releases/latest/download/StatleafSensors.dmg">Download Statleaf Sensors</a></p>
+<p class="fine">Free. Signed with a Developer ID and notarized by Apple. The SHA-256 checksum of each version is listed on the <a href="https://github.com/pEcLv/statleaf-site/releases">release page</a>.</p>
+
+<h2>Requirements</h2>
+<ul>
+<li>Statleaf 2.1 or later from the Mac App Store</li>
+<li>macOS 26 Tahoe or later, on a Mac with Apple silicon</li>
+</ul>
+
+<h2>Install</h2>
+<ol>
+<li>Open the downloaded disk image and drag Statleaf Sensors to your Applications folder.</li>
+<li>Open Statleaf Sensors and click Turn On. If macOS asks, allow Statleaf Sensors in System Settings › General › Login Items &amp; Extensions.</li>
+<li>Open Statleaf. Within a minute, Temperature, Fans and GPU appear in the panel. You can add them to the menu bar in Statleaf's Settings.</li>
+</ol>
+<p>Macs without a fan, like MacBook Air, don't show Fans.</p>
+
+<h2>Uninstall</h2>
+<p>Open Statleaf Sensors, click Turn Off, then move it to the Trash. Statleaf goes back to how it was before: the items that come from the companion disappear and nothing else changes.</p>
+
+<h2>Privacy</h2>
+<p>Statleaf Sensors only reads. It has no network access, collects no data, writes no files and never asks for an administrator password. The lists of the busiest apps include only your own apps; Statleaf shows them while the panel is open and never saves them. It only answers Statleaf (it checks Statleaf's code signature), runs only while Statleaf asks for readings, and quits 30 seconds after the last request. It can't change fan speeds or anything else on your Mac.</p>
+
+<h2>Why is this a separate app?</h2>
+<p>Statleaf comes from the Mac App Store and runs in the App Sandbox, which doesn't allow reading temperature and fan sensors or other apps' activity. Statleaf Sensors runs outside the sandbox, so it's distributed here instead. Statleaf never downloads or installs it; Settings only links to this page.</p>
+
+<h2>Questions</h2>
+<p>See <a href="../support/">Support</a>, or email <a href="mailto:pecl131817@gmail.com">pecl131817@gmail.com</a> with your Mac model and macOS version.</p>
+</main>
+</body>
+</html>

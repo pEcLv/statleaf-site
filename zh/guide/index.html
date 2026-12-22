@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statleaf 使用手册</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="alternate" hreflang="en" href="../../guide/">
+  <link rel="alternate" hreflang="zh-Hans" href="./">
+</head>
+<body>
+<header><a href="../">Statleaf</a><a href="../../guide/" lang="en">English</a></header>
+<main>
+<h1>Statleaf 使用手册</h1>
+<p>适用于 Statleaf 2.1。点菜单栏里的 Statleaf 打开面板，点某一项把它展开：可以看到图表（1 小时、24 小时、7 天或 30 天）、平均值和峰值，下面是详细信息。设置在面板底部。</p>
+<ul>
+<li><a href="#cpu">CPU</a> · <a href="#memory">内存</a> · <a href="#disk">磁盘</a> · <a href="#network">网络</a> · <a href="#battery">电池</a> · <a href="#thermalPressure">热压力</a></li>
+<li><a href="#temperature">温度</a> · <a href="#fans">风扇</a> · <a href="#gpu">GPU</a> · <a href="#power">功耗</a>（需要传感器组件）</li>
+<li><a href="#sensors-addon">传感器组件</a> · <a href="#alerts">提醒</a> · <a href="#shortcuts">快捷指令</a> · <a href="#widgets">小组件</a> · <a href="#data">你的数据</a> · <a href="#troubleshooting">排查问题</a></li>
+</ul>
+
+<h2 id="cpu">CPU</h2>
+<p>处理器有多忙，取所有核心的平均值。“活动监视器”的进程列表把每个核心分开算，所以那里的数字加起来可能是这里的好几倍：10 核的 Mac 上，一个 App 在那里最高可以到 1000%。</p>
+<p>展开后还能看到每个核心、负载和开机时长。装了传感器组件，底部会列出你的用户账户下占用 CPU 最多的五个 App。它们按“活动监视器”的算法计（一个核心 = 100%），所以单个 App 可能比上面的总数还大。</p>
+
+<h2 id="memory">内存</h2>
+<p>App 内存加上联动内存和被压缩的内存，和“活动监视器”里的“已使用内存”相同。已缓存的文件不算在内，因为系统随时可以收回；内存是不是真的不够，看压力的颜色。数字高但压力是绿色，就没问题。</p>
+
+<h2 id="disk">磁盘</h2>
+<p>可用空间包含系统需要时能清出的空间，例如本地快照和可清除的 iCloud 文件，和访达显示的一致，所以比终端里 <code>df</code> 显示的多。读写速度是所有 App 的总和。显示哪个卷的空间可以在设置里选。装了传感器组件，展开后还能看到内置 SSD 的额定寿命已用了多少、累计写入了多少。</p>
+
+<h2 id="network">网络</h2>
+<p>一个网络接口的下载和上传速度：Mac 的主网卡，或在设置里选的那一个。每天的总量由 Mac 醒着时每小时的平均值累加而来，可能和路由器、运营商的统计不一样。用本机代理或 VPN 软件时，它的流量也算在主网卡上。</p>
+
+<h2 id="battery">电池</h2>
+<p>电量、状况和循环次数来自 macOS。系统给出剩余时间时用系统的估计；否则 Statleaf 按电量变化的快慢来估算，读数够之前显示“正在计算”。Statleaf 每天记一次电池的最大容量，展开后能看到最多 400 天的变化。会报告电量的鼠标、键盘和触控板也列在这里。</p>
+
+<h2 id="thermalPressure">热压力</h2>
+<p>macOS 为了让 Mac 降温而放慢的程度，从“正常”到“临界”。它说的是整台 Mac，不是某一个传感器，大多数时候都是“正常”。展开后的色带显示所选时间范围里每一段的最高档位，可以看出之前有没有降频。</p>
+
+<h2 id="temperature">温度</h2>
+<p>由<a href="#sensors-addon">传感器组件</a>从 Mac 自带的传感器读取。大号数字是 CPU 各传感器的平均值；最热的传感器和其余传感器列在下面。认不出位置的传感器直接用它自己的名字。Apple 芯片的 Mac 满负荷时常常很热，这是正常的，不会损伤机器。</p>
+
+<h2 id="fans">风扇</h2>
+<p>风扇转速，单位是每分钟转数，由传感器组件读取。Statleaf 只读取转速，从不改变它。很多 Mac 在变热之前风扇都不转。没有风扇的 Mac（比如 MacBook Air）不显示这一项。</p>
+
+<h2 id="gpu">GPU</h2>
+<p>图形处理器有多忙，由传感器组件读取，数据来源和“活动监视器”的“GPU 历史记录”相同。已用内存是 GPU 占用的那部分统一内存。</p>
+
+<h2 id="power">功耗</h2>
+<p>整台 Mac 消耗的功率，包括显示屏，由传感器组件读取。CPU 和 GPU 的功耗不分开显示，因为 macOS 只通过私有接口提供它们。底部列出你的用户账户下耗电最多的 App。</p>
+
+<h2 id="sensors-addon">传感器组件</h2>
+<p>Statleaf 来自 Mac App Store，在 App 沙盒中运行，沙盒不允许读取温度、风扇和功耗传感器，也不能看别的 App 的活动。免费、可选的 <a href="../sensors/">Statleaf Sensors</a> 组件替它读，只交给 Statleaf。下载、安装和卸载见<a href="../sensors/">组件页面</a>。不装它，Statleaf 照常使用，这几项不显示。</p>
+
+<h2 id="alerts">提醒</h2>
+<p>所有提醒默认关闭，在设置的“提醒”里打开；第一次打开时 macOS 会请求通知权限。每条提醒触发一次后，要等情况恢复正常才会再次触发。</p>
+<ul>
+<li><strong>磁盘空间不足：</strong>启动磁盘的可用空间低于你选的值（默认 10 GB）。也可以同时看其他内置卷。</li>
+<li><strong>热压力严重：</strong>热压力到“严重”或“临界”。</li>
+<li><strong>内存压力严重：</strong>内存压力变红。</li>
+<li><strong>CPU 持续偏高：</strong>CPU 连续 10 分钟高于你选的值（默认 90%）。</li>
+<li><strong>温度过高</strong>（需要传感器组件）：CPU 温度连续 2 分钟高于你选的值（默认 95 ℃）。</li>
+<li><strong>电量低：</strong>用电池时电量低于你选的值（默认 20%）。连着的鼠标、键盘和触控板也会提醒。</li>
+<li><strong>电池充满：</strong>接着电源时电池充满。</li>
+</ul>
+<p>如果在 macOS 里关掉了 Statleaf 的通知，设置里会出现一个按钮，直接打开系统设置的对应页面。</p>
+
+<h2 id="shortcuts">快捷指令</h2>
+<p>Statleaf 在“快捷指令”App 里加了两个动作：<strong>获取系统指标</strong>返回某一项现在的数值（比如 CPU 或温度），<strong>获取历史记录</strong>以 CSV 返回某一项最近 1 小时、24 小时、7 天或 30 天的记录。也可以右键点图表，拷贝为 CSV 或存成文件。</p>
+
+<h2 id="widgets">小组件</h2>
+<p>三种桌面小组件：<strong>概览</strong>（你选的几项）、<strong>24 小时</strong>（一项的图表）和<strong>磁盘</strong>。点小组件打开面板。小组件显示的是 Statleaf 开着时最后写下的数据；Statleaf 关着时会写明数据是多久以前的。</p>
+
+<h2 id="data">你的数据</h2>
+<p>Statleaf 没有联网权限，从不上传任何东西。它保存的东西都在你的 Mac 上：设置、最近 24 小时（每分钟一个点）和 30 天（每小时一个点）的历史、每天一次的电池最大容量（最多 400 天）、给小组件用的数据，以及万一崩溃时最近 10 次的摘要。只有你在设置的“关于”里勾选“包含最近的崩溃记录”，并自己发出反馈时，崩溃摘要才会离开这台 Mac。</p>
+<p>删掉 Statleaf 后想全部清除：在访达里选“前往 › 前往文件夹”，把这两个文件夹移到废纸篓：<code>~/Library/Containers/com.pecl.Statleaf</code> 和 <code>~/Library/Group Containers/7VQ85SK8PB.com.pecl.Statleaf</code>。另见<a href="../privacy/">隐私政策</a>。</p>
+
+<h2 id="troubleshooting">排查问题</h2>
+<ul>
+<li><strong>菜单栏里的 Statleaf 不见了。</strong>从启动台或“应用程序”文件夹再打开 Statleaf。如果它在“系统设置 › 菜单栏”里被关掉了，设置窗口会打开，并告诉你怎么重新打开。设了打开面板的快捷键的话，快捷键照样能用。菜单栏太挤时 macOS 会把放不下的项目藏起来，退出几个别的菜单栏 App，或者让 Statleaf 少显示几项。</li>
+<li><strong>温度、风扇、GPU 或功耗不显示。</strong>安装<a href="../sensors/">传感器组件</a>。已经装了的话，设置里“传感器组件”一栏会写明状态：可能是组件要更新，也可能是 Statleaf 要更新。</li>
+<li><strong>数字和活动监视器不一样。</strong>差一点是正常的，各个工具读数的时刻不同。差得多的话，看上面每一项是怎么算的（尤其是 CPU 和内存）。</li>
+<li><strong>发送反馈。</strong>在设置的“关于”里，“发送反馈…”会新建一封邮件，填好 Statleaf 和 macOS 的版本、Mac 机型；“拷贝诊断信息”拷贝同样的内容。邮件要你自己发出才会发送。</li>
+</ul>
+<p>更多问题见<a href="../support/">支持</a>页面。</p>
+</main>
+</body>
+</html>
