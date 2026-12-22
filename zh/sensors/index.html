@@ -12,14 +12,14 @@
 <header><a href="../">Statleaf</a><a href="../../sensors/" lang="en">English</a></header>
 <main>
 <h1>Statleaf Sensors</h1>
-<p>Statleaf 的免费可选组件。它为 Statleaf 提供这台 Mac 的温度、风扇转速和 GPU 占用，这些是 Mac App Store 里的 App 自己读不到的。不装它，Statleaf 也能正常使用。</p>
+<p>Statleaf 的免费可选组件。它为 Statleaf 提供 Mac App Store 里的 App 自己读不到的数据：这台 Mac 的温度和全部传感器、风扇转速、GPU 占用和已用内存、整机功耗、你的用户账户下占用 CPU、内存、磁盘、网络或电量最多的 App，以及内置 SSD 的健康状况。不装它，Statleaf 也能正常使用。</p>
 <p><a class="download" href="https://github.com/pEcLv/statleaf-site/releases/latest/download/StatleafSensors.dmg">下载 Statleaf Sensors</a></p>
 <p class="fine">免费。使用 Developer ID 签名，并经过 Apple 公证。每个版本的 SHA-256 校验值列在<a href="https://github.com/pEcLv/statleaf-site/releases">发布页</a>上。</p>
 
 <h2>系统要求</h2>
 <ul>
-<li>Mac App Store 上的 Statleaf 1.3 或更高版本</li>
-<li>macOS 15 Sequoia 或更高版本，Apple 芯片的 Mac</li>
+<li>Mac App Store 上的 Statleaf 2.1 或更高版本</li>
+<li>macOS 26 Tahoe 或更高版本，Apple 芯片的 Mac</li>
 </ul>
 
 <h2>安装</h2>
@@ -31,13 +31,13 @@
 <p>没有风扇的 Mac（比如 MacBook Air）不显示“风扇”。</p>
 
 <h2>卸载</h2>
-<p>打开 Statleaf Sensors，点“关闭”，再把它移到废纸篓。Statleaf 会回到原来的样子：这三项消失，其他不变。</p>
+<p>打开 Statleaf Sensors，点“关闭”，再把它移到废纸篓。Statleaf 会回到原来的样子：来自组件的几项消失，其他不变。</p>
 
 <h2>隐私</h2>
-<p>Statleaf Sensors 只读取传感器。它不联网、不收集数据、不写文件，也不需要管理员密码。它只回应 Statleaf（会校验 Statleaf 的代码签名），只在 Statleaf 来要读数时运行，最后一次请求 30 秒后自动退出。它不能调节风扇转速，也不会改动 Mac 上的任何设置。</p>
+<p>Statleaf Sensors 只读不写。它不联网、不收集数据、不写文件，也不需要管理员密码。占用最多的 App 只列你自己的，Statleaf 只在面板开着时显示，从不保存。它只回应 Statleaf（会校验 Statleaf 的代码签名），只在 Statleaf 来要读数时运行，最后一次请求 30 秒后自动退出。它不能调节风扇转速，也不会改动 Mac 上的任何设置。</p>
 
 <h2>为什么是单独的 App？</h2>
-<p>Statleaf 来自 Mac App Store，在 App 沙盒中运行，沙盒不允许读取温度和风扇传感器。Statleaf Sensors 在沙盒之外运行，所以放在这里分发。Statleaf 不会下载或安装它，设置里只提供到这个页面的链接。</p>
+<p>Statleaf 来自 Mac App Store，在 App 沙盒中运行，沙盒不允许读取温度和风扇传感器，也不能看别的 App 的活动。Statleaf Sensors 在沙盒之外运行，所以放在这里分发。Statleaf 不会下载或安装它，设置里只提供到这个页面的链接。</p>
 
 <h2>问题</h2>
 <p>请看<a href="../support/">支持</a>页面，或发邮件到 <a href="mailto:pecl131817@gmail.com">pecl131817@gmail.com</a>，写上 Mac 机型和 macOS 版本。</p>
